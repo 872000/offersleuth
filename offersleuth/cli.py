@@ -70,6 +70,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the offersleuth CLI parser with demo and analyze subcommands."""
     parser = argparse.ArgumentParser(
         prog="offersleuth",
         description=(
@@ -107,6 +108,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Parse argv, dispatch to the chosen subcommand, and return its exit code."""
     parser = build_parser()
     argv = list(sys.argv[1:] if argv is None else argv)
     # `offersleuth <file>` is shorthand for `offersleuth analyze <file>`.
