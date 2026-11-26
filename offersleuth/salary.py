@@ -41,6 +41,11 @@ _US_HINTS = re.compile(
 
 
 def _to_number(raw: str, k_suffix: str | None) -> float:
+    """Convert a matched amount string to a float.
+
+    Strips thousands separators and applies the x1000 multiplier when
+    the regex captured a trailing "k" suffix (e.g. "65" + "k" -> 65000).
+    """
     value = float(raw.replace(",", ""))
     if k_suffix:
         value *= 1000
@@ -140,4 +145,5 @@ def _detect_country(text: str) -> str:
 
 
 def _fmt(value: float) -> str:
+    """Format a dollar amount with thousands separators, e.g. "$65,000"."""
     return f"${value:,.0f}"
