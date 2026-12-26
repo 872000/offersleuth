@@ -27,6 +27,14 @@ def test_suggestions_mention_missing_keyword():
     assert any("Kubernetes" in s for s in suggestions)
 
 
+def test_skill_matching_respects_word_boundaries_and_aliases():
+    bullets = ["Built JavaScript apps and shipped them via GitHub Actions."]
+    gaps, _, _ = tailor_resume(bullets, ["Java", "Git"])
+    by_skill = {g.skill: g.covered for g in gaps}
+    assert by_skill["Java"] is False  # JavaScript must not count as Java
+    assert by_skill["Git"] is True  # GitHub counts toward Git via the alias map
+
+
 def test_no_required_skills_advice():
     gaps, emphasized, suggestions = tailor_resume(BULLETS, [])
     assert gaps == [] and emphasized == []
